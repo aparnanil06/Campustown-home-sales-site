@@ -61,7 +61,7 @@ Copy this outline for each entry:
 - **Asked:** "yes merge" (to merge the working branch into `main`, which publishes the site), then "yes fix" (to correct this log and check the insight word counts).
 - **Agent produced:** A README rewritten for visitors, in place of the template table. The working branch was merged into `main` (a fast-forward, so `main` matches the last commit on the branch). This log was corrected and completed.
 - **Checked or changed:**
-  - Read the live site's address through the repository: `main` contains the new site, and the Pages deploy for that commit succeeded. The sandbox cannot load the live address itself. The old page still appeared in one browser window because of its cache, and it loaded correctly in a private window.
+  - Checked the repository: `main` contains the new site, and the Pages deploy for that commit succeeded. The sandbox cannot load the live address itself. The owner confirmed the new site in a private browser window; a regular window still showed the cached old page until the cache was cleared.
   - Counted the words in the insights as the browser shows them: P1 is 188 words and P2 is about 230, both within the 150 to 300 range.
   - Found that the Build 1 entry above still said later builds were "not done yet". It now points to the later entries.
   - Found that an earlier summary note gave Athens' mean change as 7.8%. The page computes 7.3% from $491,377 to $455,639, which is correct, so the page was right and no site change was needed.

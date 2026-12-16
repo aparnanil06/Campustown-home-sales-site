@@ -1,10 +1,11 @@
-# Median home sale price in 18 college towns
+# College-town home sales: ten questions
 
-A public website that shows the median sale price of homes sold near 11 US university campuses, by city, from the College-town home sales dataset.
+A public website that answers ten business questions about 35,442 home sales near 11 US university campuses, from the College-town home sales dataset. Each question has a written answer and a chart. Every number is computed from `data/college_town_home_sales.csv` when the page loads.
 
-## What this site is for
+## What this site answers
 
-This site answers one question: what do homes near college campuses sell for, city by city? It is for students and anyone comparing college towns. The page shows a bar chart and a table, both computed from `data/college_town_home_sales.csv` when the page loads. Each bar ends at the median, and a line shows the middle half of sales.
+- **Q1 to Q6** use the full data under the price rule: city medians, mean against median, rank changes, campus growth, days on market and tax burden.
+- **Q7 to Q10** have their own settings: bedroom count, price range, city and year, and campus, budget and bedrooms. Their answers and charts update as you change them.
 
 ## Live site
 
@@ -12,12 +13,22 @@ https://aparnanil06.github.io/Campustown-home-sales-site/
 
 ## Data notes
 
-- **Rule:** sales under $1,000 are left out, as the data description sheet recommends. Four of the 35,442 sales are under $1,000, so 35,438 sales are counted.
-- **Median sale price:** for each city, the middle sale price of the counted sales. Where a city has an even number of sales, it is the average of the two middle prices.
-- **Middle half of sales:** the 25th and 75th percentiles of the counted sales in each city, using linear interpolation (the same method as Excel's `PERCENTILE.INC`). The line on the chart runs between them.
-- **Cities:** each city is grouped by its `city` and `state` values as they appear in the dataset, 18 in all.
-- **Sales counted:** the number of sales in each city after the rule is applied.
+- **Price rule:** sales from $10,000 to $5,000,000, inclusive, for every question except Q2 and Q3. Q2 and Q3 use all 35,442 rows, as the questions ask. 35,371 sales are in scope.
+- **Median:** the middle sale price of the sales counted. Where there is an even number, it is the average of the two middle prices. Ties are all reported.
+- **Days on market:** contract date minus list date, in days. Only rows with both dates are used. A blank date is not counted as zero.
+- **Year and month:** taken from the sale date. Rows with no sale date are left out of the year and month questions.
+- **Campus area:** the `university` column (11 values). **City:** `city` and `state` together (18 values).
+- **Rounding:** whole dollars for prices, one decimal for percentages, days and miles.
 - **Source:** values are as reported by the collection source in March 2026. They have not been checked against county records.
+
+## Check the numbers
+
+`scripts/check_answers.py` computes every answer from the data with the Python standard library. It reads the CSV or the SQLite copy, and both give identical output:
+
+```bash
+python3 scripts/check_answers.py
+python3 scripts/check_answers.py --source sqlite
+```
 
 ## Repository contents
 

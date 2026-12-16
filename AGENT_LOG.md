@@ -49,3 +49,9 @@ Copy this outline for each entry:
 - **Asked:** Part of "do all the builds": design round 2.
 - **Agent produced:** Buttons, contents-list links and the expandable headings now show a clear focus ring when reached with the keyboard. The chart images already have text labels, and each chart has an "All values" table, so keyboard and screen-reader users can read every number without hovering.
 - **Checked or changed:** Re-ran the Q1 to Q10, Explore and layout checks: no failures and no horizontal scroll at 1200 px, 390 px or in dark mode.
+
+## 2026-12-16: Design round 3 (dark mode and final wording)
+
+- **Asked:** Part of "do all the builds": design round 3.
+- **Agent produced:** In dark mode the map's zoom buttons and attribution line now use the dark palette instead of Leaflet's white default. The year chart note writes the last sale date as "March 25, 2026" so it no longer breaks across two lines.
+- **Checked or changed:** Took a dark-mode screenshot of the map and read the note text in the browser. Re-ran the Q1 to Q10, Explore and layout checks: no failures and no horizontal scroll.

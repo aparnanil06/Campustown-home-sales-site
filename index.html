@@ -352,6 +352,11 @@
     #map.map-missing { display: grid; place-items: center; padding: 1rem; text-align: center; }
     .is-dark .leaflet-tile-pane { filter: invert(0.92) hue-rotate(180deg) saturate(0.6) brightness(0.9); }
     .is-dark .leaflet-container { background: var(--surface); }
+    .is-dark .leaflet-bar a { background: var(--card); color: var(--ink); border-color: var(--rule); }
+    .is-dark .leaflet-bar a:hover { background: var(--field); color: var(--accent); }
+    .is-dark .leaflet-control-attribution { background: rgba(26,22,20,0.8); color: var(--muted); }
+    .is-dark .leaflet-control-attribution a { color: var(--accent); }
+    .is-dark .leaflet-bar { border-color: var(--rule); }
     .leaflet-container a { color: var(--accent); }
     .compare-select { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.6rem; }
     .compare-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.9rem; }
@@ -842,6 +847,11 @@
     const R = {};
     let CITY_POS = new Map();
     let DATA_DATES = { min: "", max: "" };
+    // "2026-03-25" -> "March 25, 2026" (keeps the date on one line in the chart note).
+    function longDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return isNaN(d) ? iso : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    }
 
     function parseCSV(text) {
       const rows = [];
@@ -1573,7 +1583,7 @@
         points.push({ label: y, value: md, tip: `${y}: median ${money(md)} from ${wholeNumber(v.length)} sales` });
       }
       el("line-note").textContent = points.length
-        ? `Years with at least one matching sale. 2026 is partial: sales run to ${DATA_DATES.max}.`
+        ? `Years with at least one matching sale. 2026 is partial: sales run to ${longDate(DATA_DATES.max)}.`
         : "No sales match these filters in any year.";
       drawers.explore = () => drawLine("explore-line", { points, axisTitle: "Median sale price by sale year (filters applied)", aria: "Line chart of median sale price by year for the filtered sales" });
       drawers.explore();

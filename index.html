@@ -411,7 +411,12 @@
       font-variant-numeric: tabular-nums;
       box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       pointer-events: none;
+      line-height: 1.35;
+      white-space: normal;
     }
+    svg g[data-tip] { transition: opacity 0.15s ease; }
+    svg:hover g[data-tip] { opacity: 0.72; }
+    svg g[data-tip]:hover { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
     }
@@ -1939,14 +1944,27 @@
         tip.textContent = g.getAttribute("data-tip");
         tip.hidden = false;
       });
-      document.addEventListener("mousemove", e => {
+      // Keep the tip inside the viewport: flip to the left or up when it would run off the edge.
+      function placeTip(e) {
         if (tip.hidden) return;
-        tip.style.left = (e.pageX + 12) + "px";
-        tip.style.top = (e.pageY + 12) + "px";
+        const pad = 12;
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let x = e.pageX + pad, y = e.pageY + pad;
+        const maxX = window.scrollX + document.documentElement.clientWidth - pad;
+        const maxY = window.scrollY + window.innerHeight - pad;
+        if (x + w > maxX) x = Math.max(window.scrollX + pad, e.pageX - w - pad);
+        if (y + h > maxY) y = Math.max(window.scrollY + pad, e.pageY - h - pad);
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      }
+      document.addEventListener("mousemove", placeTip);
+      document.addEventListener("mouseover", e => {
+        if (!tip.hidden) placeTip(e);
       });
       document.addEventListener("mouseout", e => {
         if (e.target.closest && e.target.closest("[data-tip]")) tip.hidden = true;
       });
+      window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
     }
 
     // ---------- Start ----------

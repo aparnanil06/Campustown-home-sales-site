@@ -31,3 +31,15 @@ Copy this outline for each entry:
     - In the theme previews I first wrote a made-up "−4.1%" sample figure. I replaced it with a neutral placeholder, because the rules say no invented numbers.
     - My first draft of the Q2 explanation said "a few very large sales". The data shows one sale (Athens, $81,510,000) drives the gap, and without it the gap falls from 32.8% to 25.0%. I changed the sentence to say that.
   - Not done yet (later builds): the Explore filters, map, range slider, feature filter, shareable links, comparison, the sortable table, the Insights section, Data and methods, and the three design rounds.
+
+## 2026-12-16: Explore section, Build 2 (filters, map, comparison, insights)
+
+- **Asked:** "do all the builds" (approval for Builds 2 to 5 and the design rounds).
+- **Agent produced:** An Explore section with filters for campus area, city, sale year, bedrooms, price range, living area (slider with number boxes), and garage, basement and fireplace (Any, Yes, No, Unknown). Its key numbers, map, year chart, comparison and sortable table all follow the same filters. Filters are saved in the page address, so a copied link reopens the same view. Also added the Insights section (P1 computed on the page, P2 is the student's text) and a Data and methods section.
+- **Checked or changed:** Compared the Explore numbers with the checker for three filter sets, including an empty result; all matched. Tested the slider and number boxes, reset, the shared link, column sorting, and the empty-result message. Checked the page at 1200 px, 390 px and in dark mode for sideways scrolling: none found. The sandbox cannot reach the map's tile or CDN hosts, so the map was tested with a local copy of the same Leaflet version.
+
+## 2026-12-16: Design round 1 (chart tooltips and hover)
+
+- **Asked:** Part of "do all the builds": design round 1.
+- **Agent produced:** Chart tooltips now stay inside the screen: they flip to the left or upward when they would run off an edge, and they close when the page scrolls. Chart marks dim slightly around the one under the pointer, so the hovered mark stands out.
+- **Checked or changed:** Re-ran the Q1 to Q10 and Explore browser checks: no failures. Hovered a chart mark at the right edge of a 390 px screen and confirmed the tooltip stays on the screen.

@@ -43,3 +43,9 @@ Copy this outline for each entry:
 - **Asked:** Part of "do all the builds": design round 1.
 - **Agent produced:** Chart tooltips now stay inside the screen: they flip to the left or upward when they would run off an edge, and they close when the page scrolls. Chart marks dim slightly around the one under the pointer, so the hovered mark stands out.
 - **Checked or changed:** Re-ran the Q1 to Q10 and Explore browser checks: no failures. Hovered a chart mark at the right edge of a 390 px screen and confirmed the tooltip stays on the screen.
+
+## 2026-12-16: Design round 2 (keyboard focus)
+
+- **Asked:** Part of "do all the builds": design round 2.
+- **Agent produced:** Buttons, contents-list links and the expandable headings now show a clear focus ring when reached with the keyboard. The chart images already have text labels, and each chart has an "All values" table, so keyboard and screen-reader users can read every number without hovering.
+- **Checked or changed:** Re-ran the Q1 to Q10, Explore and layout checks: no failures and no horizontal scroll at 1200 px, 390 px or in dark mode.

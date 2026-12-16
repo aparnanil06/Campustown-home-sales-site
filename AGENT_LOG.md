@@ -30,7 +30,7 @@ Copy this outline for each entry:
   - Got two things wrong in my own work, and caught them:
     - In the theme previews I first wrote a made-up "−4.1%" sample figure. I replaced it with a neutral placeholder, because the rules say no invented numbers.
     - My first draft of the Q2 explanation said "a few very large sales". The data shows one sale (Athens, $81,510,000) drives the gap, and without it the gap falls from 32.8% to 25.0%. I changed the sentence to say that.
-  - Not done yet (later builds): the Explore filters, map, range slider, feature filter, shareable links, comparison, the sortable table, the Insights section, Data and methods, and the three design rounds.
+  - Later builds (Explore, insights, methods and the design rounds) are logged in the entries below.
 
 ## 2026-12-16: Explore section, Build 2 (filters, map, comparison, insights)
 
@@ -55,3 +55,14 @@ Copy this outline for each entry:
 - **Asked:** Part of "do all the builds": design round 3.
 - **Agent produced:** In dark mode the map's zoom buttons and attribution line now use the dark palette instead of Leaflet's white default. The year chart note writes the last sale date as "March 25, 2026" so it no longer breaks across two lines.
 - **Checked or changed:** Took a dark-mode screenshot of the map and read the note text in the browser. Re-ran the Q1 to Q10, Explore and layout checks: no failures and no horizontal scroll.
+
+## 2026-12-16: Final checks, README rewrite and merge to main
+
+- **Asked:** "yes merge" (to merge the working branch into `main`, which publishes the site), then "yes fix" (to correct this log and check the insight word counts).
+- **Agent produced:** A README rewritten for visitors, in place of the template table. The working branch was merged into `main` (a fast-forward, so `main` matches the last commit on the branch). This log was corrected and completed.
+- **Checked or changed:**
+  - Read the live site's address through the repository: `main` contains the new site, and the Pages deploy for that commit succeeded. The sandbox cannot load the live address itself. The old page still appeared in one browser window because of its cache, and it loaded correctly in a private window.
+  - Counted the words in the insights as the browser shows them: P1 is 188 words and P2 is about 230, both within the 150 to 300 range.
+  - Found that the Build 1 entry above still said later builds were "not done yet". It now points to the later entries.
+  - Found that an earlier summary note gave Athens' mean change as 7.8%. The page computes 7.3% from $491,377 to $455,639, which is correct, so the page was right and no site change was needed.
+

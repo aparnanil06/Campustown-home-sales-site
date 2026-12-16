@@ -256,6 +256,54 @@ def parse_args():
     return p.parse_args()
 
 
+def _num_or_none(v):
+    return None if v in (None, "") else float(v)
+
+
+def explore(rows, f):
+    """Explore filters. f keys (all optional, None or '' means no filter):
+    campus, city (as 'City, ST'), year (str), beds (min bedrooms, int),
+    price_min, price_max, living_min, living_max (None = no living-area filter),
+    garage, basement, fireplace ('yes', 'no', 'unknown' or None).
+    The price rule always applies. Returns sales count, median price, median days on market."""
+    feat = {"garage": "has_garage", "basement": "has_basement", "fireplace": "has_fireplace"}
+    pmin = max(PRICE_MIN, f.get("price_min") or PRICE_MIN)
+    pmax = min(PRICE_MAX, f.get("price_max") or PRICE_MAX)
+    out = []
+    for r in rows:
+        if not in_scope(r):
+            continue
+        if f.get("campus") and r["university"] != f["campus"]:
+            continue
+        if f.get("city") and city_key(r) != f["city"]:
+            continue
+        if f.get("year") and (not r["sale_date"] or r["sale_date"][:4] != str(f["year"])):
+            continue
+        if f.get("beds") and (r["beds"] is None or int(float(r["beds"])) < f["beds"]):
+            continue
+        if not (pmin <= price_of(r) <= pmax):
+            continue
+        if f.get("living_min") is not None:
+            la = _num_or_none(r["living_area_sqft"])
+            if la is None or la <= 0 or la < f["living_min"] or la > f["living_max"]:
+                continue
+        ok = True
+        for key, col in feat.items():
+            want = f.get(key)
+            if not want or want == "any":
+                continue
+            v = r[col]
+            state = "unknown" if v in (None, "") else ("yes" if int(float(v)) == 1 else "no")
+            if state != want:
+                ok = False
+        if not ok:
+            continue
+        out.append(r)
+    days = [d for d in (days_on_market(r) for r in out) if d is not None]
+    prices = [price_of(r) for r in out]
+    return {"sales": len(out), "median_price": median(prices), "median_days": median(days)}
+
+
 if __name__ == "__main__":
     args = parse_args()
     print(json.dumps(compute(load_rows(args.source), args), indent=2, sort_keys=True))
